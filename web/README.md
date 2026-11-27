@@ -16,6 +16,7 @@ Live: https://sajedulislam5840.github.io/riscv-edge-ai/
 - `js/int8_engine.js`: integer inference and the FP32 reference
 - `index.html` + `js/landing.js`: the landing page (overview, five stages, headline numbers)
 - `demo.html` + `js/app.js`: the interactive demo (drawing pad, preprocessing, every step live, precision experiment, hardware and RISC-V results)
+- `assets/og.png`: the link-preview image, written by `scripts/make_share_image.py` from `js/results.js`
 - `js/results.js`: measured firmware, co-simulation and Fmax results, written by `scripts/record_results.py`
 
 ## Run locally

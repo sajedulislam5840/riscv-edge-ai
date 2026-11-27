@@ -7,12 +7,18 @@
   <meta name="description"
     content="An integer-only neural network for small RISC-V chips, and the custom instruction that makes it four and a half times faster. Draw a digit and watch it run." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23171A21'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='17' fill='%23F4F5F7'%3E8%3C/text%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="riscv-edge-ai: a neural network on eight-bit integers" />
+  <meta property="og:description" content="A custom RISC-V multiply-accumulate instruction that cuts the clock cycles of a digit-recognising network by more than four times. Live demo, cycle trace and technical report." />
+  <meta property="og:url" content="https://sajedulislam5840.github.io/riscv-edge-ai/" />
+  <meta property="og:image" content="https://sajedulislam5840.github.io/riscv-edge-ai/assets/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#F4F5F7" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
-  <link rel="stylesheet" href="css/styles.css?v=9" />
+  <link rel="stylesheet" href="css/styles.css?v=10" />
 </head>
 
 <body class="landing">
@@ -20,6 +26,7 @@
     <a class="wordmark" href="./">riscv-edge-ai</a>
     <nav aria-label="Primary">
       <a href="demo.html">Open the demo</a>
+      <a href="https://github.com/sajedulislam5840/riscv-edge-ai/blob/main/docs/report/report.pdf">Technical report</a>
       <a href="https://github.com/sajedulislam5840/riscv-edge-ai">Code on GitHub</a>
     </nav>
   </header>
@@ -27,7 +34,7 @@
   <main>
     <section class="cover" aria-labelledby="cover-title">
       <div class="cover-text">
-      <p class="cover-kicker">An open hardware and software project by Sajedul Islam</p>
+      <p class="cover-kicker">An open hardware and software project by Mir Mohammad Sajedul Islam</p>
       <h1 id="cover-title">A neural network that runs on eight‑bit integers,<br />and the RISC‑V instruction that makes it four and a half times faster.</h1>
       <p class="cover-lede">
         Small chips without a floating‑point unit can still run AI. This project takes a handwritten‑digit
@@ -36,7 +43,7 @@
       </p>
       <div class="cover-actions">
         <a class="btn btn-ink" href="demo.html#draw">Draw a digit and watch it run</a>
-        <a class="btn btn-ghost" href="#map">See what is inside</a>
+        <a class="btn btn-ghost" href="https://github.com/sajedulislam5840/riscv-edge-ai/blob/main/docs/report/report.pdf">Read the report</a>
       </div>
       </div>
       <figure class="lanes" aria-label="Four pairs of bytes multiplied at the same time and summed into one total, in one instruction">
@@ -49,6 +56,16 @@
         </svg>
         <figcaption>One instruction: four 8‑bit multiplies, one sum, one clock cycle.</figcaption>
       </figure>
+    </section>
+
+    <section class="keys" aria-label="Headline results">
+      <ul>
+        <li class="k4"><b id="key-cycles">4.47×</b><span>fewer clock cycles per digit than an equally unrolled scalar loop</span></li>
+        <li class="k5"><b id="key-time">3.8×</b><span>faster in time on an FPGA, after the <span id="key-drop">14</span>% slower clock</span></li>
+        <li class="k2"><b data-q="int8">98.21%</b><span>MNIST accuracy with integers only, against <span data-q="fp32">98.23%</span> in floating point</span></li>
+        <li class="k1"><b data-r="cosim.unitMismatches">0</b><span>mismatches against the golden model on <span data-r="cosim.unitVectors">25,088</span> test vectors</span></li>
+      </ul>
+      <p class="keys-note">All results come from cycle-accurate simulation and synthesis, not from silicon. <a href="https://github.com/sajedulislam5840/riscv-edge-ai/blob/main/docs/report/report.pdf">Technical report (PDF)</a></p>
     </section>
 
     <section id="map" class="map" aria-labelledby="map-title">
@@ -187,14 +204,14 @@
   </main>
 
   <footer class="foot">
-    <p>Sajedul Islam · <a href="https://www.linkedin.com/in/sajedul-islam-data/">LinkedIn</a> · <a href="https://github.com/sajedulislam5840/riscv-edge-ai">github.com/sajedulislam5840/riscv-edge-ai</a> · MIT licence</p>
+    <p>Mir Mohammad Sajedul Islam · <a href="https://www.linkedin.com/in/sajedul-islam-data/">LinkedIn</a> · <a href="https://github.com/sajedulislam5840/riscv-edge-ai/blob/main/docs/report/report.pdf">Technical report</a> · <a href="https://github.com/sajedulislam5840/riscv-edge-ai">github.com/sajedulislam5840/riscv-edge-ai</a> · MIT licence</p>
   </footer>
 
-  <script src="js/quant_params.js?v=9"></script>
-  <script src="js/model_int8.js?v=9"></script>
-  <script src="js/results.js?v=9"></script>
-  <script src="js/trace.js?v=9"></script>
-  <script src="js/trace_view.js?v=9"></script>
-  <script src="js/landing.js?v=9"></script>
+  <script src="js/quant_params.js?v=10"></script>
+  <script src="js/model_int8.js?v=10"></script>
+  <script src="js/results.js?v=10"></script>
+  <script src="js/trace.js?v=10"></script>
+  <script src="js/trace_view.js?v=10"></script>
+  <script src="js/landing.js?v=10"></script>
 </body>
 </html>
