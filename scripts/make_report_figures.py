@@ -185,6 +185,7 @@ def fig_summary(results):
         ax.tick_params(axis="x", labelsize=7.5)
     fig.tight_layout(w_pad=0.8)
     fig.savefig(OUT / "fig_summary.pdf")
+    fig.savefig(ROOT / "docs" / "assets" / "results_summary.png", dpi=220, facecolor="white")
     plt.close(fig)
 
 

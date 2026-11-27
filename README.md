@@ -1,20 +1,32 @@
-# Riscv-Edge-AI
+# riscv-edge-ai
 
-Integer-only neural network inference for small RISC-V cores, with a custom 4-lane INT8 multiply-accumulate (MAC) instruction designed in Verilog.
+**A custom RISC-V instruction that cuts the clock cycles of a neural network by 4.47x on a core with no floating-point unit.** Designed in Verilog, verified against a golden model, and measured cycle by cycle.
 
-The goal is simple: run useful AI models on cheap microcontrollers that have no floating-point unit. A 32-bit RISC-V register can hold four 8-bit values, but a plain RV32IM core multiplies them one at a time. This project builds the software side (INT8 quantization and a fixed-point runtime) and the hardware side (a SIMD MAC unit mapped to the RISC-V `custom-0` opcode), and verifies that both produce exactly the same results.
+By Mir Mohammad Sajedul Islam ([LinkedIn](https://www.linkedin.com/in/sajedul-islam-data/))
+
+<p align="center">
+  <a href="https://github.com/sajedulislam5840/riscv-edge-ai/actions/workflows/ci.yml"><img src="https://github.com/sajedulislam5840/riscv-edge-ai/actions/workflows/ci.yml/badge.svg" alt="CI"/></a>
+  <a href="https://sajedulislam5840.github.io/riscv-edge-ai/"><img src="https://img.shields.io/badge/live%20demo-open-2F4BD6" alt="Live demo"/></a>
+  <a href="docs/report/report.pdf"><img src="https://img.shields.io/badge/technical%20report-8%20pages-C7325F" alt="Technical report"/></a>
+  <img src="https://img.shields.io/badge/RISC--V-custom--0%20INT8%20MAC-7B3FE4" alt="RISC-V custom-0 INT8 MAC"/>
+  <img src="https://img.shields.io/badge/licence-MIT-0E8C7A" alt="MIT licence"/>
+</p>
+
+<p align="center">
+  <img src="docs/assets/results_summary.png" alt="Scalar loop against the custom MAC instruction: 4.58x fewer instructions, 4.47x fewer clock cycles, 3.84x less time on an ECP5 FPGA, and the same MNIST accuracy (98.23% in FP32, 98.21% in INT8)" width="100%"/>
+</p>
+
+The goal is simple: run useful AI models on cheap microcontrollers that have no floating-point unit. A 32-bit RISC-V register can hold four 8-bit values, but a plain RV32IM core multiplies them one at a time. This project builds the software side (INT8 quantization and a fixed-point runtime) and the hardware side (a SIMD MAC unit mapped to the RISC-V `custom-0` opcode), and verifies that both produce exactly the same results. The comparison is against an equally unrolled scalar loop, and all results come from simulation and synthesis, not from silicon.
 
 <p align="center">
   <img src="docs/assets/simd_mac_datapath.svg" alt="Animated datapath of the 4-lane INT8 SIMD MAC unit" width="100%"/>
 </p>
 
 <p align="center">
-  <a href="https://sajedulislam5840.github.io/riscv-edge-ai/"><img src="docs/assets/web_demo.png" alt="Web demo: a hand-drawn 7 classified by the FP32 and the integer-only network" width="100%"/></a>
+  <a href="https://sajedulislam5840.github.io/riscv-edge-ai/"><img src="docs/assets/web_demo.png" alt="Web demo: an MNIST test image classified by the FP32 and the integer-only network, both giving the same answer" width="100%"/></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/sajedulislam5840/riscv-edge-ai/actions/workflows/ci.yml"><img src="https://github.com/sajedulislam5840/riscv-edge-ai/actions/workflows/ci.yml/badge.svg" alt="CI"/></a>
-  <br/>
   <a href="https://sajedulislam5840.github.io/riscv-edge-ai/"><b>Live demo</b></a> ·
   <a href="#verified-results">Results</a> ·
   <a href="#how-it-fits-together">Architecture</a> ·
@@ -391,4 +403,4 @@ This builds on well-known ideas: the RISC-V P (packed SIMD) extension has a simi
 
 ## Author and license
 
-Built by Sajedul Islam ([LinkedIn](https://www.linkedin.com/in/sajedul-islam-data/), [GitHub](https://github.com/sajedulislam5840)). MIT licence, see [LICENSE](LICENSE).
+Built by Mir Mohammad Sajedul Islam ([LinkedIn](https://www.linkedin.com/in/sajedul-islam-data/), [GitHub](https://github.com/sajedulislam5840)). MIT licence, see [LICENSE](LICENSE).
