@@ -316,3 +316,73 @@ tr.highlight td { color: var(--c3); font-weight: 500; }
   .speed-row { grid-template-columns: 1fr 6.5rem; }
   .speed-track { grid-column: 1 / -1; grid-row: 2; }
 }
+
+/* ------------------------------------------------------------ motion
+   Calm, purposeful movement. Everything below is cosmetic and switched off by "reduce motion". */
+body { overflow-x: clip; }
+
+/* slow ambient colour behind the page: the five stage colours, very faint */
+body::before {
+  content: ""; position: fixed; inset: -20vmax; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(38vmax 30vmax at 12% 8%, color-mix(in srgb, var(--c1) 9%, transparent), transparent 70%),
+    radial-gradient(34vmax 28vmax at 88% 18%, color-mix(in srgb, var(--c5) 7%, transparent), transparent 70%),
+    radial-gradient(40vmax 32vmax at 78% 78%, color-mix(in srgb, var(--c4) 8%, transparent), transparent 70%),
+    radial-gradient(36vmax 28vmax at 8% 86%, color-mix(in srgb, var(--c2) 7%, transparent), transparent 70%);
+  animation: drift 48s ease-in-out infinite alternate;
+}
+@keyframes drift { to { transform: translate3d(2.5vmax, -2vmax, 0) scale(1.06); } }
+
+/* reading progress, in the five stage colours */
+.progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 40; pointer-events: none;
+  transform-origin: 0 50%; transform: scaleX(0);
+  background: linear-gradient(90deg, var(--c1), var(--c2), var(--c3), var(--c4), var(--c5));
+}
+
+/* landing page: the top bar stays and gets a hairline once the page has moved */
+body.landing .topbar { position: sticky; top: 0; z-index: 30; }
+body.landing .topbar::before {
+  content: ""; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw);
+  background: color-mix(in srgb, var(--paper) 86%, transparent); backdrop-filter: blur(10px);
+  border-bottom: 1px solid transparent; transition: border-color 0.3s ease;
+}
+body.landing .topbar.is-stuck::before { border-bottom-color: var(--rule); }
+
+/* reveal on scroll (the .js class is only set when scripts run, so no-JS visitors see everything) */
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.85s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.85s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: var(--d, 0s); }
+.js .reveal.is-in { opacity: 1; transform: none; }
+.js .calm .reveal, .calm .reveal { opacity: 1; transform: none; transition: none; }
+
+/* the dashed line under the five stages draws itself, and the numbers pop in */
+.js .stages.draw::before { clip-path: inset(0 100% 0 0); transition: clip-path 1.8s cubic-bezier(0.4, 0, 0.2, 1) 0.2s; }
+.js .stages.draw.is-in::before { clip-path: inset(0 0 0 0); }
+.js .stage .stage-n { transform: scale(0.6); transition: transform 0.6s cubic-bezier(0.3, 1.5, 0.5, 1); transition-delay: calc(var(--d, 0s) + 0.15s); }
+.js .stage.is-in .stage-n { transform: none; }
+.calm .stages::before { clip-path: none !important; }
+.calm .stage .stage-n { transform: none !important; }
+
+/* soft hover feedback */
+.btn { transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease; }
+.btn:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(23, 26, 33, 0.12); }
+.btn:active { transform: translateY(0); box-shadow: none; }
+.stage a { transition: transform 0.25s ease; }
+.stage a:hover { transform: translateY(-3px); }
+.stage a:hover .stage-n { box-shadow: 0 0 0 6px color-mix(in srgb, var(--sc) 16%, transparent); }
+.stage-n { transition: box-shadow 0.3s ease; }
+.keys li { transition: background-color 0.3s ease; }
+.keys .k1:hover { background: var(--c1-soft); } .keys .k2:hover { background: var(--c2-soft); }
+.keys .k4:hover { background: var(--c4-soft); } .keys .k5:hover { background: var(--c5-soft); }
+.lanes { transition: box-shadow 0.4s ease, transform 0.4s ease; }
+.lanes:hover { box-shadow: 0 18px 50px -20px rgba(47, 75, 214, 0.28); }
+.sum circle { animation: pulse 2.4s ease-in-out infinite 0.6s; }
+.topbar nav a { position: relative; }
+.topbar nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.25s ease; }
+.topbar nav a:hover::after { transform: scaleX(1); }
+
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; }
+  .js .reveal { opacity: 1; transform: none; }
+  .js .stages.draw::before { clip-path: none; }
+  .js .stage .stage-n { transform: none; }
+}
