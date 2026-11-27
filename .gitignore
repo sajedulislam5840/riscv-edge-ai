@@ -33,3 +33,6 @@ docs/report/*.fdb_latexmk
 docs/report/*.fls
 docs/report/*.out
 docs/report/*.synctex.gz
+
+# copied into the site by the Pages workflow
+web/report.pdf

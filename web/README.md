@@ -17,6 +17,7 @@ Live: https://sajedulislam5840.github.io/riscv-edge-ai/
 - `index.html` + `js/landing.js`: the landing page (overview, five stages, headline numbers)
 - `demo.html` + `js/app.js`: the interactive demo (drawing pad, preprocessing, every step live, precision experiment, hardware and RISC-V results)
 - `assets/og.png`: the link-preview image, written by `scripts/make_share_image.py` from `js/results.js`
+- `report.pdf`: not stored here. The Pages workflow copies `docs/report/report.pdf` into the site, so the site's report link always opens the current report. To test the link locally, copy the file in by hand (it is git-ignored)
 - `js/results.js`: measured firmware, co-simulation and Fmax results, written by `scripts/record_results.py`
 
 ## Run locally

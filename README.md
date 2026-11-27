@@ -39,7 +39,7 @@ The goal is simple: run useful AI models on cheap microcontrollers that have no 
 
 Every number is produced by a command in [Reproduce](#reproduce), recorded in `web/js/results.js`, and checked by CI. [`BENCHMARKS.md`](BENCHMARKS.md) lists how each one is measured and what is not measured.
 
-The design, the verification and a cycle trace of one neuron are written up in a six-page [technical report](docs/report/report.pdf) (LaTeX source and figures in [`docs/report/`](docs/report)).
+The design, the verification and a cycle trace of one neuron are written up in an eight-page [technical report](docs/report/report.pdf) (LaTeX source and figures in [`docs/report/`](docs/report)).
 
 ---
 
@@ -369,7 +369,7 @@ web/                landing page (with a cycle-by-cycle replay of one neuron) an
 scripts/            record_results.py (web/js/results.js), gen_benchmarks.py (BENCHMARKS.md), make_trace.py, make_report_figures.py
 BENCHMARKS.md       every measured number, how it was measured, what is not measured
 docs/               quantization spec, figures
-docs/report/        six-page technical report (LaTeX source, PDF, figures)
+docs/report/        eight-page technical report (LaTeX source, PDF, figures)
 ```
 
 ---
